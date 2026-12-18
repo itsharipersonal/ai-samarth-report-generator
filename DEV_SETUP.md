@@ -42,7 +42,7 @@ pip3 install streamlit pandas openpyxl
    - If it doesn't open automatically, copy the URL from the terminal
 
 3. **Test with sample data:**
-   - Upload 5 CSV files (one for each language: English, Hindi, Marathi, Bengali, Odia)
+   - Upload 6 CSV files (one for each language: English, Hindi, Marathi, Bengali, Odia, Telugu)
    - Click "Process Files"
    - Check the results:
      - Quick Stats Preview table

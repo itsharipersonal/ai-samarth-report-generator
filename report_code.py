@@ -846,10 +846,13 @@ def extract_language_from_filename(filename: str) -> str:
     return None
 
 
-def validate_language_files(files: List[str]) -> Tuple[bool, str]:
-    """Validate that files contain exactly the required 5 languages with no duplicates"""
+REQUIRED_LANGUAGES = ['English', 'Hindi', 'Marathi', 'Bengali', 'Odia', 'Telugu']
 
-    REQUIRED_LANGUAGES = {'English', 'Hindi', 'Marathi', 'Bengali', 'Odia'}
+
+def validate_language_files(files: List[str]) -> Tuple[bool, str]:
+    """Validate that files contain exactly the required 6 languages with no duplicates"""
+
+    REQUIRED_LANGUAGES_SET = set(REQUIRED_LANGUAGES)
 
     # Extract languages from filenames
     found_languages = []
@@ -880,12 +883,12 @@ def validate_language_files(files: List[str]) -> Tuple[bool, str]:
     found_languages_set = {lang for lang in found_languages}
 
     # Check if we have exactly the required languages
-    missing_languages = REQUIRED_LANGUAGES - found_languages_set
-    extra_languages = found_languages_set - REQUIRED_LANGUAGES
+    missing_languages = REQUIRED_LANGUAGES_SET - found_languages_set
+    extra_languages = found_languages_set - REQUIRED_LANGUAGES_SET
 
     if missing_languages or extra_languages:
         error_msg = "\n❌ HARD RULE VIOLATION: Invalid language files:\n"
-        error_msg += f"   Required languages: {', '.join(sorted(REQUIRED_LANGUAGES))}\n"
+        error_msg += f"   Required languages: {', '.join(REQUIRED_LANGUAGES)}\n"
         error_msg += f"   Found languages: {', '.join(sorted(found_languages_set)) if found_languages_set else 'None'}\n"
 
         if missing_languages:
@@ -917,11 +920,12 @@ def main():
         print("\n❌ No files containing 'AI Samarth' found in the specified folder")
         return
 
-    # HARD RULE: Must have exactly 5 files
-    if len(files) != 5:
-        print(f"\n❌ HARD RULE VIOLATION: Folder must contain exactly 5 AI Samarth files")
+    # HARD RULE: Must have exactly one file per required language
+    required_count = len(REQUIRED_LANGUAGES)
+    if len(files) != required_count:
+        print(f"\n❌ HARD RULE VIOLATION: Folder must contain exactly {required_count} AI Samarth files")
         print(f"   Found: {len(files)} file(s)")
-        print(f"   Required: 5 files")
+        print(f"   Required: {required_count} files")
         print("\n🚫 Processing ignored. Exiting...")
         return
 

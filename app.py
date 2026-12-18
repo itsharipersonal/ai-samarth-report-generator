@@ -6,7 +6,7 @@ import shutil
 from pathlib import Path
 import zipfile
 from io import BytesIO, StringIO
-from report_code import AISmarthProcessor, create_summary_excel, validate_language_files, parse_start_date, normalize_month_columns
+from report_code import AISmarthProcessor, create_summary_excel, validate_language_files, parse_start_date, normalize_month_columns, REQUIRED_LANGUAGES
 
 def generate_email_csv(email_list: list) -> str:
     """
@@ -68,9 +68,9 @@ def main():
     """)
 
     st.sidebar.header("Instructions")
-    st.sidebar.info("""
-    1. Upload exactly **5 CSV files**.
-    2. Ensure languages are: **English, Hindi, Marathi, Bengali, Odia**.
+    st.sidebar.info(f"""
+    1. Upload exactly **{len(REQUIRED_LANGUAGES)} CSV files**.
+    2. Ensure languages are: **{', '.join(REQUIRED_LANGUAGES)}**.
     3. Click **Process Files**.
     4. Download the Summary Excel and the Processed CSVs.
     """)
@@ -78,7 +78,7 @@ def main():
     # --- File Upload Section ---
     st.subheader("1. Upload CSV Files")
     uploaded_files = st.file_uploader(
-        "Drag and drop your 5 AI Samarth CSV files here", 
+        f"Drag and drop your {len(REQUIRED_LANGUAGES)} AI Samarth CSV files here", 
         type="csv", 
         accept_multiple_files=True
     )
@@ -87,8 +87,8 @@ def main():
         st.write(f"📁 Files uploaded: {len(uploaded_files)}")
         
         # Validation
-        if len(uploaded_files) != 5:
-            st.warning("⚠️ Please upload exactly 5 files (one for each language).")
+        if len(uploaded_files) != len(REQUIRED_LANGUAGES):
+            st.warning(f"⚠️ Please upload exactly {len(REQUIRED_LANGUAGES)} files (one for each language).")
         else:
             # Temporary directory to store files for processing
             temp_dir = Path("temp_uploads")
